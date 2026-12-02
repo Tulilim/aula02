@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap');
+
+:root {
+    --bg-page: #110e0c;
+    --bg-elevated: #171412;
+    --bg-card-solid: #1b1714;
+    --bg-card-glass: rgba(24, 20, 17, 0.62);
+
+    --border-subtle: #2b2521;
+    --border-orange: rgba(234, 98, 24, 0.6);
+    --border-gold: rgba(234, 179, 8, 0.55);
+
+    --orange: #ea6218;
+    --orange-bright: #f56e24;
+    --gold: #eab308;
+
+    --text-serif: #f7f1e8;
+    --text-light: #f2ece4;
+    --text-muted: #a39b93;
+    --text-dim: #6e6760;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #2b2521 #110e0c;
+}
+
+::selection {
+    background-color: rgba(234, 98, 24, 0.38);
+    color: #ffffff;
+}
+
+/* ==================== BARRA SUPERIOR FIXA (VIA CSS PURO) ==================== */
+html::before {
+    content: "🎲  CRITICAL20";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 0 max(24px, calc((100vw - 820px) / 2));
+    background: rgba(17, 14, 12, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(43, 37, 33, 0.75);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-serif);
+    display: flex;
+    align-items: center;
+    z-index: 90;
+}
+
+/* Filete luminoso laranja/dourado no topo */
+html::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 5%, var(--orange) 45%, var(--gold) 55%, transparent 95%);
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* ==================== FUNDO E ESTRUTURA PRINCIPAL ==================== */
+body {
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(circle at 50% 175px, rgba(234, 98, 24, 0.30) 0%, rgba(180, 65, 12, 0.09) 28%, transparent 56%),
+        radial-gradient(rgba(234, 179, 8, 0.25) 1px, transparent 1px),
+        radial-gradient(rgba(234, 98, 24, 0.20) 1px, transparent 1px);
+    background-size: 100% 100%, 140px 140px, 210px 210px;
+    background-position: 0 0, 20px 30px, 90px 110px;
+    color: var(--text-light);
+    line-height: 1.55;
+    min-height: 100vh;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 92px 24px 48px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==================== 1. LOGO D20 MESCLADA E REATIVA ==================== */
+body > img {
+    order: 1;
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    margin-bottom: 18px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(circle, #000000 45%, transparent 72%);
+    mask-image: radial-gradient(circle, #000000 45%, transparent 72%);
+    animation: floatD20 4.5s ease-in-out infinite;
+    transition: transform 0.35s ease, filter 0.35s ease;
+    cursor: pointer;
+}
+
+body > img:hover {
+    animation-play-state: paused;
+    transform: scale(1.07) rotate(-4deg);
+}
+
+body > img:active {
+    transform: scale(1.14) rotate(8deg);
+    filter: brightness(1.35) saturate(1.25);
+}
+
+/* Reatividade :has() — passar o mouse no botão ilumina o dado D20 */
+body:has(> a:hover) > img {
+    transform: scale(1.06);
+    filter: brightness(1.2);
+}
+
+@keyframes floatD20 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ==================== 2. TÍTULO SERIFADO + PÍLULA ==================== */
+.title {
+    order: 2;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--text-serif);
+    margin-bottom: 14px;
+}
+
+.title::before {
+    content: "✦  FERRAMENTAS PARA RPG DE MESA";
+    display: block;
+    width: fit-content;
+    margin: 0 auto 16px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: rgba(247, 241, 232, 0.08);
+    border: 1px solid rgba(247, 241, 232, 0.15);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-serif);
+}
+
+/* ==================== 3. SUBTÍTULO / DESCRIÇÃO ==================== */
+body > p {
+    order: 3;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.03rem;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+/* ==================== 4. BOTÃO PRINCIPAL LARANJA ==================== */
+body > a {
+    order: 4;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 42px;
+    margin-bottom: 60px;
+    background: linear-gradient(180deg, #f36c21 0%, #d9550f 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 28px rgba(234, 98, 24, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Etiqueta dourada DESTAQUE igual ao site oficial */
+body > a::after {
+    content: "DESTAQUE";
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background-color: var(--gold);
+    color: #110e0c;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+body > a:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 36px rgba(234, 98, 24, 0.56);
+}
+
+body > a:active {
+    transform: translateY(0);
+}
+
+/* ==================== 5 & 6. FUNCIONALIDADES (BOXES SÓLIDAS) ==================== */
+body > h2 {
+    order: 5;
+    width: 100%;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-serif);
+    margin-bottom: 18px;
+    padding-left: 14px;
+    border-left: 3px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+body > h2::after {
+    content: "5 RECURSOS ATIVOS";
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    background-color: rgba(234, 98, 24, 0.1);
+    border: 1px solid rgba(234, 98, 24, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+body:has(> ul:hover) > h2 {
+    color: #ffffff;
+    border-left-color: var(--orange-bright);
+}
+
+body > ul {
+    order: 6;
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 64px;
+}
+
+body > ul li {
+    background: linear-gradient(145deg, #1d1815 0%, #151210 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--orange);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--text-light);
+    font-size: 0.96rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 230, 0.05),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+/* Ícones temáticos específicos para cada uma das 5 funcionalidades */
+body > ul li::before {
+    content: "✦";
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: rgba(234, 98, 24, 0.12);
+    border: 1px solid rgba(234, 98, 24, 0.3);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.35s ease;
+}
+
+body > ul li:nth-child(1)::before { content: "📖"; }
+body > ul li:nth-child(2)::before { content: "🛡️"; }
+body > ul li:nth-child(3)::before { content: "⚔️"; }
+body > ul li:nth-child(4)::before { content: "🎲"; }
+body > ul li:nth-child(5)::before { content: "🗺️"; }
+
+/* Etiqueta interativa à direita */
+body > ul li::after {
+    content: "ATIVO";
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-dim);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
+}
+
+body > ul li:hover {
+    transform: translateX(6px);
+    background: linear-gradient(145deg, #251f1b 0%, #1a1512 100%);
+    border-color: var(--border-orange);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 230, 0.08),
+        0 8px 24px rgba(234, 98, 24, 0.16);
+}
+
+body > ul li:hover::before {
+    background-color: rgba(234, 98, 24, 0.26);
+    border-color: var(--orange);
+    transform: scale(1.08);
+}
+
+/* Animação especial de rolagem no item do dado (4º item) */
+body > ul li:nth-child(4):hover::before {
+    transform: rotate(360deg) scale(1.12);
+}
+
+body > ul li:hover::after {
+    content: "PRONTO ✦";
+    background-color: rgba(234, 98, 24, 0.16);
+    border-color: rgba(234, 98, 24, 0.45);
+    color: var(--orange-bright);
+}
+
+/* ==================== 7. MELHORIAS (BOXES ROADMAP DOURADAS) ==================== */
+body > section {
+    order: 7;
+    width: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.06) 0%, transparent 70%);
+    border: 1px solid rgba(234, 179, 8, 0.16);
+    border-radius: 18px;
+    padding: 28px 24px;
+    margin-bottom: 56px;
+}
+
+section h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-serif);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.25s ease;
+}
+
+section h2::before,
+section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.42), transparent);
+}
+
+section:has(ul:hover) h2 {
+    color: var(--gold);
+}
+
+section ul {
+    list-style: none;
+    counter-reset: roadmap;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+section ul li {
+    counter-increment: roadmap;
+    background: var(--bg-card-glass);
+    backdrop-filter: blur(6px);
+    border: 1px dashed rgba(234, 179, 8, 0.35);
+    border-radius: 14px;
+    padding: 15px 18px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Contador circular dourado (01, 02, 03) */
+section ul li::before {
+    content: "0" counter(roadmap);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.38);
+    color: var(--gold);
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* Etiquetas de status distintas por item */
+section ul li::after {
+    content: "EM BREVE";
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(234, 179, 8, 0.09);
+    border: 1px solid rgba(234, 179, 8, 0.24);
+    color: var(--gold);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+section ul li:nth-child(1)::after { content: "PRIORIDADE"; }
+section ul li:nth-child(2)::after { content: "EM BREVE"; }
+section ul li:nth-child(3)::after { content: "PLANEJADO"; }
+
+section ul li:hover {
+    transform: translateY(-2px);
+    background-color: rgba(31, 26, 21, 0.9);
+    border-style: solid;
+    border-color: var(--border-gold);
+    color: var(--text-light);
+    box-shadow: 0 8px 22px rgba(234, 179, 8, 0.12);
+}
+
+section ul li:hover::before {
+    background-color: var(--gold);
+    color: #110e0c;
+}
+
+section ul li:hover::after {
+    background-color: rgba(234, 179, 8, 0.2);
+    border-color: var(--border-gold);
+}
+
+/* ==================== 8. RODAPÉ GERADO VIA CSS ==================== */
+body::after {
+    order: 8;
+    content: "CRITICAL 20  •  Ferramentas para Mestres e Jogadores de RPG";
+    width: 100%;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 600px) {
+    body {
+        padding: 82px 16px 40px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    body > h2 {
+        font-size: 1.35rem;
+    }
+
+    body > h2::after {
+        display: none;
+    }
+
+    body > ul li,
+    section ul li {
+        padding: 14px;
+        font-size: 0.89rem;
+    }
+
+    body > ul li::after,
+    section ul li::after {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+    }
+
+    body > section {
+        padding: 20px 14px;
+    }
+}
